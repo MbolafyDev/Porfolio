@@ -2,377 +2,171 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Portfolio | Mbola Fy AR</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Mbola Fy AR</title>
+  <meta name="description" content="Portfolio de Mbola Fy, développeur web fullstack Django & Laravel.">
 
-  <!-- Vue JS CDN -->
-  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 
-  <style>
-    /* ===== GLOBAL ===== */
-    body {
-      background: #f9fafb;
-      color: #111827; 
-      font-family: 'Poppins', sans-serif;
-      padding-top: 90px;
-    }
-    a { text-decoration: none; transition: 0.3s; }
-    a:hover { opacity: 0.8; }
-
-    /* ===== NAVBAR ===== */
-    .navbar {
-      background: #ffffff;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      border-radius: 12px;
-      padding: 0.5rem 1rem;
-      transition: all 0.3s;
-    }
-    .navbar-brand {
-      color: #22c55e !important; 
-      font-weight: bold;
-      font-size: 1.5rem;
-      letter-spacing: 1px;
-    }
-    .nav-link {
-      color: #111827 !important; 
-      font-weight: 500;
-      margin: 0 8px;
-      cursor: pointer;
-      padding: 8px 10px;
-      border-radius: 6px;
-      transition: all 0.3s;
-    }
-    .nav-link.active, .nav-link:hover {
-      color: #ffffff !important;
-      background: #3b82f6;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(59,130,246,0.4);
-    }
-    .navbar-toggler {
-      border: none;
-      border-radius: 8px;
-    }
-    .navbar-toggler-icon {
-      background-color: #22c55e;
-      border-radius: 4px;
-    }
-
-    /* ===== SECTIONS ===== */
-    .section {
-      min-height: 80vh;
-      padding: 60px 15px;
-      animation: fade 0.5s ease-in-out;
-      background: #ffffff; 
-      border-radius: 15px;
-      margin-bottom: 30px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
-    }
-    @keyframes fade {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ===== HERO ===== */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-      justify-items: center;
-    }
-    .hero img {
-      width: 100%;
-      max-width: 250px;
-      height: auto;
-      border-radius: 50%;
-      border: 5px solid #22c55e;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      margin: auto;
-      display: block;
-      transition: all 0.3s;
-    }
-    .hero h1 span { color: #22c55e; }
-    .hero p { color: #374151; }
-
-    /* ===== BUTTON ===== */
-    .btn-custom {
-      background-color: #22c55e;
-      color: #ffffff;
-      font-weight: 600;
-      padding: 10px 25px;
-      border-radius: 8px;
-      transition: all 0.3s;
-    }
-    .btn-custom:hover {
-      background-color: #16a34a;
-      color: #ffffff;
-    }
-
-    /* ===== CARDS ===== */
-    .card {
-      border-radius: 15px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-      background-color: #fefefe; 
-      color: #111827;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
-    h1 span, .skill-card i, .timeline-badge { color: #22c55e; }
-
-    /* ===== SKILLS ===== */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
-    }
-    .skill-card {
-      padding: 20px;
-      text-align: center;
-      border-radius: 12px;
-      background: #e0f2fe; 
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .skill-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08);}
-    .skill-card i { font-size: 2rem; }
-
-    .progress {
-      height: 8px;
-      border-radius: 5px;
-      background-color: #d1d5db;
-    }
-    .progress-bar {
-      border-radius: 5px;
-    }
-
-    /* ===== TIMELINE ===== */
-    .timeline-modern { display: flex; flex-direction: column; gap: 15px; }
-    .timeline-item-modern {
-      display: flex; align-items: flex-start;
-      background-color: #f3f4f6;
-      padding: 20px; border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      transition: all 0.3s ease;
-    }
-    .timeline-item-modern:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.08);}
-    .timeline-badge {
-      width: 50px; height: 50px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; margin-right: 15px;
-      background: #3b82f6; color: #ffffff;
-      flex-shrink: 0;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-      background: #f3f4f6;
-      text-align: center;
-      padding: 25px 15px;
-      color: #111827;
-      border-top: 3px solid #22c55e;
-      margin-top: 40px;
-      font-weight: 600;
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media(max-width: 900px){
-      .hero-grid {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-        text-align: center;
-      }
-      .hero img { width: 150px; height: 150px; }
-    }
-
-    @media(max-width: 576px){
-      .hero img { width: 120px; height: 120px; }
-      .skills { grid-template-columns: 1fr; }
-    }
-  </style>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 
 <body>
-<div id="app">
+<div id="app" :data-theme="theme">
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg fixed-top">
-    <div class="container">
-      <a class="navbar-brand">MbolaFy</a>
-      <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item" v-for="item in menus" :key="item.key">
-            <span class="nav-link" :class="{ active: page === item.key }" @click="page = item.key">
-              <i :class="item.icon"></i> {{ item.label }}
-            </span>
-          </li>
-        </ul>
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#" @click.prevent="go('home')">Mbola<span>Fy</span></a>
+
+      <ul class="menu" :class="{ open: menuOpen }">
+        <li v-for="item in menus" :key="item.key">
+          <button class="menu-link" :class="{ active: page === item.key }" @click="go(item.key)">
+            <i :class="item.icon"></i> <span>{{ item.label }}</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" @click="toggleTheme" :aria-label="'Changer de thème'">
+          <i :class="theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
+        </button>
+        <button class="icon-btn burger" @click="menuOpen = !menuOpen" aria-label="Menu">
+          <i :class="menuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'"></i>
+        </button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- SECTIONS -->
-  <div class="container section" v-if="page==='home'">
-    <div class="hero-grid">
-      <div>
-        <h1 class="fw-bold">Bonjour, je suis <span>{{ profile.name }}</span></h1>
-        <p class="mt-3">{{ profile.title }}</p>
-        <a href="#contact" class="btn btn-custom mt-3">Me contacter</a>
-      </div>
-      <div><img :src="profile.photo" alt="Photo de profil"></div>
-    </div>
-  </div>
+  <main class="container">
+    <transition name="page" mode="out-in">
 
-  <div class="container section" v-if="page==='about'">
-    <div class="card p-4">
-      <h2>À propos de moi</h2>
-      <p>{{ profile.about }}</p>
-    </div>
-  </div>
-
-  <div class="container section" v-if="page==='skills'">
-    <h2 class="mb-4">Compétences</h2>
-    <div class="skills">
-      <div class="skill-card" v-for="skill in skills" :key="skill.name">
-        <i :class="skill.icon"></i>
-        <h5 class="mt-2">{{ skill.name }}</h5>
-        <div class="progress mt-2">
-          <div class="progress-bar" role="progressbar" 
-               :style="{width: skill.animate ? skill.value + '%' : '0%', backgroundColor:'#3b82f6'}"
-               :aria-valuenow="skill.value" aria-valuemin="0" aria-valuemax="100">{{ skill.value }}%</div>
+      <!-- ACCUEIL -->
+      <section class="hero" v-if="page === 'home'" key="home">
+        <div class="hero-text">
+          <span class="badge"><i class="fa-solid fa-circle"></i> Disponible pour de nouveaux projets</span>
+          <h1>Bonjour, je suis <span class="grad">{{ profile.shortName }}</span></h1>
+          <p class="role">{{ profile.title }}</p>
+          <p class="lead">{{ profile.about }}</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" @click="go('contact')"><i class="fa-solid fa-paper-plane"></i> Me contacter</button>
+            <button class="btn btn-ghost" @click="go('projects')"><i class="fa-solid fa-folder-open"></i> Mes projets</button>
+          </div>
+          <div class="socials">
+            <a :href="profile.github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a :href="'mailto:' + profile.email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a :href="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="container section" v-if="page==='experience'">
-    <h2 class="mb-4">Parcours & Expériences</h2>
-
-    <h4>Parcours</h4>
-    <div class="timeline-modern mb-4">
-      <div class="timeline-item-modern" v-for="item in parcours" :key="item.title">
-        <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div>
-          <h6>{{ item.title }} - {{ item.period }}</h6>
-          <p>{{ item.description }}</p>
+        <div class="hero-photo">
+          <div class="photo-ring"><img :src="profile.photo" alt="Photo de profil"></div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <h4>Expériences professionnelles</h4>
-    <div class="timeline-modern">
-      <div class="timeline-item-modern" v-for="item in experiences" :key="item.title">
-        <div class="timeline-badge"><i class="fa-solid fa-briefcase"></i></div>
-        <div>
-          <h6>{{ item.title }} - {{ item.period }}</h6>
-          <p>{{ item.description }}</p>
+      <!-- À PROPOS -->
+      <section class="block" v-else-if="page === 'about'" key="about">
+        <h2 class="title">À propos de moi</h2>
+        <div class="card about-card">
+          <p>{{ profile.about }}</p>
+          <ul class="info-list">
+            <li><i class="fa-solid fa-location-dot"></i> {{ profile.location }}</li>
+            <li><i class="fa-solid fa-envelope"></i> {{ profile.email }}</li>
+            <li><i class="fa-solid fa-code"></i> {{ profile.title }}</li>
+          </ul>
         </div>
-      </div>
-    </div>
-  </div>
+      </section>
 
-  <div class="container section" v-if="page==='projects'">
-    <h2>Mes Projets</h2>
-    <div class="row g-4">
-      <div class="col-md-4" v-for="project in projects" :key="project.title">
-        <div class="card h-100">
-          <img v-if="project.images && project.images.length===1" :src="project.images[0]" class="card-img-top" :alt="project.title">
-          <div v-else-if="project.images && project.images.length>1" :id="'carousel'+project.id" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item" :class="{active:index===0}" v-for="(img,index) in project.images">
-                <img :src="img" class="d-block w-100" :alt="project.title">
-              </div>
+      <!-- COMPÉTENCES -->
+      <section class="block" v-else-if="page === 'skills'" key="skills">
+        <h2 class="title">Compétences</h2>
+        <div class="grid skills">
+          <div class="card skill" v-for="s in skills" :key="s.name">
+            <div class="skill-head">
+              <i :class="s.icon"></i>
+              <h3>{{ s.name }}</h3>
+              <b>{{ s.value }}%</b>
+            </div>
+            <div class="bar"><div class="bar-fill" :style="{ width: s.animate ? s.value + '%' : '0%' }"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARCOURS & EXPÉRIENCES -->
+      <section class="block" v-else-if="page === 'experience'" key="experience">
+        <h2 class="title">Parcours &amp; Expériences</h2>
+
+        <h3 class="subtitle">Parcours</h3>
+        <div class="timeline">
+          <div class="t-item" v-for="item in parcours" :key="item.title">
+            <div class="t-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="card t-card">
+              <span class="period">{{ item.period }}</span>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
             </div>
           </div>
-          <div class="card-body">
-            <h6 class="card-title">{{ project.title }}</h6>
-            <p class="card-text">{{ project.description }}</p>
-            <a v-if="project.github" :href="project.github" target="_blank" class="text-green">Code</a> |
-            <a v-if="project.demo" :href="project.demo" target="_blank" class="text-green">Démo</a>
+        </div>
+
+        <h3 class="subtitle">Expériences professionnelles</h3>
+        <div class="timeline">
+          <div class="t-item" v-for="item in experiences" :key="item.title">
+            <div class="t-badge alt"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="card t-card">
+              <span class="period">{{ item.period }}</span>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
+      </section>
 
-  <div class="container section" v-if="page==='contact'" id="contact">
-    <div class="card p-4">
-      <h2>Contact</h2>
-      <p>Email : {{ profile.email }}</p>
-      <p>WhatsApp : {{ profile.phone }}</p>
-      <p>GitHub : <a :href="profile.github" target="_blank">{{ profile.github }}</a></p>
-      <p>Localisation : {{ profile.location }}</p>
-    </div>
-  </div>
+      <!-- PROJETS -->
+      <section class="block" v-else-if="page === 'projects'" key="projects">
+        <h2 class="title">Mes Projets</h2>
+        <div class="grid projects">
+          <article class="card project" v-for="p in projects" :key="p.id">
+            <div class="slider">
+              <img :src="p.images[p.idx]" :alt="p.title" loading="lazy">
+              <template v-if="p.images.length > 1">
+                <button class="arrow left" @click="slide(p, -1)" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="arrow right" @click="slide(p, 1)" aria-label="Suivant"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="dots"><span v-for="(img, i) in p.images" :key="i" :class="{ on: i === p.idx }"></span></div>
+              </template>
+            </div>
+            <div class="project-body">
+              <h4>{{ p.title }}</h4>
+              <p>{{ p.description }}</p>
+              <div class="project-links">
+                <a v-if="p.github" :href="p.github" target="_blank" rel="noopener" class="btn btn-ghost sm"><i class="fa-brands fa-github"></i> Code</a>
+                <a v-if="p.demo" :href="p.demo" target="_blank" rel="noopener" class="btn btn-primary sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
-  <footer>© 2026 - Portfolio Développeur Web</footer>
+      <!-- CONTACT -->
+      <section class="block" v-else-if="page === 'contact'" key="contact">
+        <h2 class="title">Contact</h2>
+        <div class="grid contact">
+          <a class="card c-card" :href="'mailto:' + profile.email"><i class="fa-solid fa-envelope"></i><span>Email</span><b>{{ profile.email }}</b></a>
+          <a class="card c-card" :href="whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span><b>{{ profile.phone }}</b></a>
+          <a class="card c-card" :href="profile.github" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>GitHub</span><b>MbolafyDev</b></a>
+          <div class="card c-card"><i class="fa-solid fa-location-dot"></i><span>Localisation</span><b>{{ profile.location }}</b></div>
+        </div>
+      </section>
+
+    </transition>
+  </main>
+
+  <footer>© 2026 – {{ profile.shortName }} · Portfolio Développeur Web</footer>
 </div>
-
-<script>
-const { createApp } = Vue;
-createApp({
-  data() {
-    return {
-      page: 'home',
-      profile: {
-        name: "ANDRIATSIKETRAKARIVONINDRIAKA Mbola Fy",
-        title: "Développeur Web Fullstack | Django & Laravel",
-        about: "Passionné par le développement web, je crée des applications performantes, dynamiques et esthétiques.",
-        email: "mbolafy.dev@gmail.com",
-        phone: "+261 34 077 2612",
-        github: "https://github.com/MbolafyDev",
-        location: "Antananarivo, Madagascar",
-        photo: "img/pdp.jpg"
-      },
-      menus: [
-        { key: 'home', label: 'Accueil', icon: 'fa-solid fa-house' },
-        { key: 'about', label: 'À propos', icon: 'fa-solid fa-user' },
-        { key: 'skills', label: 'Compétences', icon: 'fa-solid fa-code' },
-        { key: 'experience', label: 'Parcours & Expériences', icon: 'fa-solid fa-briefcase' },
-        { key: 'projects', label: 'Projets', icon: 'fa-solid fa-briefcase' },
-        { key: 'contact', label: 'Contact', icon: 'fa-solid fa-envelope' },
-      ],
-      skills: [
-        { name: 'HTML / CSS / Bootstrap', icon: 'fa-brands fa-html5', value: 90, animate: false },
-        { name: 'Vue.js', icon: 'fa-brands fa-vuejs', value: 85, animate: false },
-        { name: 'Python / Django', icon: 'fa-brands fa-python', value: 80, animate: false },
-        { name: 'PHP / Laravel', icon: 'fa-brands fa-laravel', value: 75, animate: false },
-        { name: 'Git / GitHub', icon: 'fa-brands fa-github', value: 75, animate: false },
-        { name: 'UI / UX', icon: 'fa-solid fa-pen-nib', value: 70, animate: false }
-      ],
-      parcours: [
-        { title: "Electricité et Plomberie", period: "2023 - 2025", description: "Formation en électricité et plomberie..." },
-        { title: "ESIIA - ISPM Antsobolo", period: "2019 - 2020", description: "Formation axée sur l’électronique..." },
-        { title: "Informatique - CNTEMAD Antananarivo", period: "2023 - 2023", description: "Formation en informatique..." }
-      ],
-      experiences: [
-        { title: "Agent de production – AMCHO Ambohibao", period: "2023 – 2023", description: "Agent de production..." },
-        { title: "Developpeur web Fullstack Django – Zara Space", period: "2025 – -", description: "Développeur web full stack..." }
-      ],
-      projects: [
-        { id: 1, title: "TLMT Services", description: "Application web Django...", images: ["img/tlmt1.JPG","img/tlmt2.JPG"], github: "https://github.com/MbolafyDev/tlmt", demo: "https://tlmt.pythonanywhere.com/" },
-        { id: 2, title: "Application de Gestion", description: "Application Django...", images: ["img/fam1.JPG"], github: "https://github.com/MbolafyDev/famfinance", demo: "https://fymbola.pythonanywhere.com/" },
-        { id: 3, title: "Portfolio Dynamique", description: "Portfolio responsive...", images: ["img/portfolio1.JPG"], github: "https://github.com/MbolafyDev/Porfolio", demo: "https://mbolafydev.github.io/Porfolio/" }
-      ]
-    }
-  },
-  mounted(){
-    this.skills.forEach(skill => { setTimeout(()=> skill.animate=true, 600); });
-  }
-}).mount('#app');
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
