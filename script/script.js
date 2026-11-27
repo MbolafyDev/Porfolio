@@ -1,86 +1,84 @@
-// script/script.js
-$(function () {
-  "use strict";
+const { createApp } = Vue;
 
-  const supportsIntersection = 'IntersectionObserver' in window;
-
-  // --------- Animation des barres de progression ---------
-  function animateProgress($bars) {
-    $bars.each(function () {
-      const $bar = $(this);
-      const skill = parseInt($bar.data('skill') || 0, 10);
-      if ($bar.hasClass('animated')) return;
-      $bar.addClass('animated');
-      $bar.animate({ width: skill + '%' }, 1600);
-      $({ percent: 0 }).animate(
-        { percent: skill },
-        {
-          duration: 1600,
-          step: function (now) {
-            $bar.text(Math.floor(now) + '%');
-          },
-        }
-      );
-    });
-  }
-
-  // --------- Apparition fluide des éléments ---------
-  function animateInView($elements) {
-    $elements.each(function () {
-      const $el = $(this);
-      if ($el.hasClass('in-view')) return;
-      const rect = this.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 100 && rect.bottom > 0) {
-        $el.addClass('in-view');
+createApp({
+  data() {
+    return {
+      page: 'home',
+      menuOpen: false,
+      theme: localStorage.getItem('theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+      profile: {
+        name: "ANDRIATSIKETRAKARIVONINDRIAKA Mbola Fy",
+        shortName: "Mbola Fy",
+        title: "Développeur Web Fullstack | Django & Laravel",
+        about: "Passionné par le développement web, je crée des applications performantes, dynamiques et esthétiques.",
+        email: "mbolafy.dev@gmail.com",
+        phone: "+261 34 077 2612",
+        github: "https://github.com/MbolafyDev",
+        location: "Antananarivo, Madagascar",
+        photo: "img/pdp.jpg"
+      },
+      menus: [
+        { key: 'home', label: 'Accueil', icon: 'fa-solid fa-house' },
+        { key: 'about', label: 'À propos', icon: 'fa-solid fa-user' },
+        { key: 'skills', label: 'Compétences', icon: 'fa-solid fa-code' },
+        { key: 'experience', label: 'Parcours', icon: 'fa-solid fa-briefcase' },
+        { key: 'projects', label: 'Projets', icon: 'fa-solid fa-folder-open' },
+        { key: 'contact', label: 'Contact', icon: 'fa-solid fa-envelope' }
+      ],
+      skills: [
+        { name: 'HTML / CSS / Bootstrap', icon: 'fa-brands fa-html5', value: 90, animate: false },
+        { name: 'Vue.js', icon: 'fa-brands fa-vuejs', value: 85, animate: false },
+        { name: 'Python / Django', icon: 'fa-brands fa-python', value: 80, animate: false },
+        { name: 'PHP / Laravel', icon: 'fa-brands fa-laravel', value: 75, animate: false },
+        { name: 'Git / GitHub', icon: 'fa-brands fa-github', value: 75, animate: false },
+        { name: 'UI / UX', icon: 'fa-solid fa-pen-nib', value: 70, animate: false }
+      ],
+      parcours: [
+        { title: "Électricité et Plomberie", period: "2023 - 2025", description: "Formation en électricité et plomberie..." },
+        { title: "ESIIA - ISPM Antsobolo", period: "2019 - 2020", description: "Formation axée sur l’électronique..." },
+        { title: "Informatique - CNTEMAD Antananarivo", period: "2023", description: "Formation en informatique..." }
+      ],
+      experiences: [
+        { title: "Agent de production – AMCHO Ambohibao", period: "2023", description: "Agent de production..." },
+        { title: "Développeur web Fullstack Django – Zara Space", period: "2025 – Aujourd’hui", description: "Développeur web full stack..." }
+      ],
+      projects: [
+        { id: 1, idx: 0, title: "TLMT Services", description: "Application web Django...", images: ["img/tlmt1.JPG", "img/tlmt2.JPG"], github: "https://github.com/MbolafyDev/tlmt", demo: "https://tlmt.pythonanywhere.com/" },
+        { id: 2, idx: 0, title: "Application de Gestion", description: "Application Django...", images: ["img/fam1.JPG"], github: "https://github.com/MbolafyDev/famfinance", demo: "https://fymbola.pythonanywhere.com/" },
+        { id: 3, idx: 0, title: "Portfolio Dynamique", description: "Portfolio responsive...", images: ["img/portfolio1.JPG"], github: "https://github.com/MbolafyDev/Porfolio", demo: "https://mbolafydev.github.io/Porfolio/" }
+      ]
+    };
+  },
+  computed: {
+    whatsapp() {
+      return 'https://wa.me/' + this.profile.phone.replace(/\D/g, '');
+    }
+  },
+  watch: {
+    page(val) {
+      if (val === 'skills') {
+        this.skills.forEach(s => (s.animate = false));
+        setTimeout(() => this.skills.forEach(s => (s.animate = true)), 400);
       }
-    });
-  }
-
-  // --------- IntersectionObserver ---------
-  if (supportsIntersection) {
-    const observerOptions = { threshold: 0.2 };
-
-    const progressObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateProgress($(entry.target));
-          progressObserver.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    $('.progress-bar').each(function () {
-      progressObserver.observe(this);
-    });
-
-    const itemObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          $(entry.target).addClass('in-view');
-          itemObserver.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    $('.timeline-item, .project-card').each(function () {
-      itemObserver.observe(this);
-    });
-  } 
-  else {
-    function onScroll() {
-      animateProgress($('.progress-bar'));
-      animateInView($('.timeline-item, .project-card'));
     }
-    $(window).on('scroll resize', onScroll);
-    onScroll();
-  }
-
-  // --------- Smooth Scroll ---------
-  $('a[href^="#"]').on('click', function (e) {
-    const target = $(this.getAttribute('href'));
-    if (target.length) {
-      e.preventDefault();
-      $('html, body').animate({ scrollTop: target.offset().top - 60 }, 700);
+  },
+  methods: {
+    go(key) {
+      this.page = key;
+      this.menuOpen = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    toggleTheme() {
+      this.theme = this.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', this.theme);
+    },
+    slide(project, dir) {
+      const n = project.images.length;
+      project.idx = (project.idx + dir + n) % n;
     }
-  });
-});
+  },
+  mounted() {
+    document.body.setAttribute('data-theme', this.theme);
+  }
+}).mount('#app');
