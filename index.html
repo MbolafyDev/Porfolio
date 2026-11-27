@@ -17,7 +17,7 @@
 </head>
 
 <body>
-<div id="app" :data-theme="theme">
+<div id="app">
   <div class="bg-blob blob-1"></div>
   <div class="bg-blob blob-2"></div>
 
@@ -35,7 +35,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="icon-btn" @click="toggleTheme" :aria-label="'Changer de thème'">
+        <button class="icon-btn" @click="toggleTheme" aria-label="Changer de thème">
           <i :class="theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
         </button>
         <button class="icon-btn burger" @click="menuOpen = !menuOpen" aria-label="Menu">
@@ -98,7 +98,7 @@
         </div>
       </section>
 
-            <!-- PARCOURS & EXPÉRIENCES -->
+      <!-- PARCOURS & EXPÉRIENCES -->
       <section class="block" v-else-if="page === 'experience'" key="experience">
         <h2 class="title">Parcours &amp; Expériences</h2>
 
@@ -108,12 +108,15 @@
           <div class="exp-col">
             <h3 class="exp-head"><i class="fa-solid fa-graduation-cap"></i> Parcours</h3>
             <div class="timeline">
-              <div class="t-item" v-for="item in parcours" :key="item.title">
+              <div class="t-item" v-for="item in parcours" :key="item.id">
                 <div class="t-badge"><i class="fa-solid fa-graduation-cap"></i></div>
-                <div class="card t-card">
+                <div class="card t-card clickable" role="button" tabindex="0"
+                     @click="openDetail(item, 'parcours')"
+                     @keyup.enter="openDetail(item, 'parcours')">
                   <span class="period"><i class="fa-regular fa-calendar"></i> {{ item.period }}</span>
                   <h4>{{ item.title }}</h4>
                   <p>{{ item.description }}</p>
+                  <span class="more">Voir les détails <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
               </div>
             </div>
@@ -123,12 +126,15 @@
           <div class="exp-col">
             <h3 class="exp-head alt"><i class="fa-solid fa-briefcase"></i> Expériences professionnelles</h3>
             <div class="timeline alt">
-              <div class="t-item" v-for="item in experiences" :key="item.title">
+              <div class="t-item" v-for="item in experiences" :key="item.id">
                 <div class="t-badge alt"><i class="fa-solid fa-briefcase"></i></div>
-                <div class="card t-card alt">
+                <div class="card t-card alt clickable" role="button" tabindex="0"
+                     @click="openDetail(item, 'experience')"
+                     @keyup.enter="openDetail(item, 'experience')">
                   <span class="period alt"><i class="fa-regular fa-calendar"></i> {{ item.period }}</span>
                   <h4>{{ item.title }}</h4>
                   <p>{{ item.description }}</p>
+                  <span class="more alt">Voir les détails <i class="fa-solid fa-arrow-right"></i></span>
                 </div>
               </div>
             </div>
@@ -175,6 +181,55 @@
 
     </transition>
   </main>
+
+  <!-- FENÊTRE DE DÉTAILS (Parcours / Expérience) -->
+  <transition name="modal">
+    <div class="modal-backdrop" v-if="selected" @click.self="closeDetail">
+      <div class="modal" :class="{ alt: selected.type === 'experience' }"
+           role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+        <button class="modal-close" @click="closeDetail" aria-label="Fermer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-head">
+          <div class="t-badge" :class="{ alt: selected.type === 'experience' }">
+            <i :class="selected.type === 'experience' ? 'fa-solid fa-briefcase' : 'fa-solid fa-graduation-cap'"></i>
+          </div>
+          <div>
+            <span class="period" :class="{ alt: selected.type === 'experience' }">
+              <i class="fa-regular fa-calendar"></i> {{ selected.period }}
+            </span>
+            <h3 id="modal-title">{{ selected.title }}</h3>
+            <p class="modal-place" v-if="selected.place">
+              <i class="fa-solid fa-location-dot"></i> {{ selected.place }}
+            </p>
+          </div>
+        </div>
+
+        <p class="modal-text">{{ selected.details || selected.description }}</p>
+
+        <div v-if="selected.tasks && selected.tasks.length">
+          <h4 class="modal-sub">
+            <i class="fa-solid fa-list-check"></i>
+            {{ selected.type === 'experience' ? 'Missions' : 'Contenu de la formation' }}
+          </h4>
+          <ul class="modal-list">
+            <li v-for="(t, i) in selected.tasks" :key="i"><i class="fa-solid fa-circle-check"></i> {{ t }}</li>
+          </ul>
+        </div>
+
+        <div v-if="selected.tags && selected.tags.length">
+          <h4 class="modal-sub"><i class="fa-solid fa-tags"></i> Compétences acquises</h4>
+          <div class="tags">
+            <span class="tag" v-for="tag in selected.tags" :key="tag">{{ tag }}</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary modal-btn" @click="closeDetail">Fermer</button>
+      </div>
+    </div>
+  </transition>
 
   <footer>© 2026 – {{ profile.shortName }} · Portfolio Développeur Web</footer>
 </div>
