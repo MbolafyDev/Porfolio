@@ -1,12 +1,32 @@
 const { createApp } = Vue;
 
+/* Lecture / écriture sécurisées du thème */
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch (e) {}
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+}
+
+function applyTheme(theme) {
+  // Appliqué sur <html> : les variables CSS sont héritées par toute la page
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+  try { localStorage.setItem('theme', theme); } catch (e) {}
+}
+
+// Applique le thème tout de suite (évite le flash blanc au chargement)
+applyTheme(getSavedTheme());
+
 createApp({
   data() {
     return {
       page: 'home',
       menuOpen: false,
-      theme: localStorage.getItem('theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+      theme: getSavedTheme(),
       profile: {
         name: "ANDRIATSIKETRAKARIVONINDRIAKA Mbola Fy",
         shortName: "Mbola Fy",
@@ -50,12 +70,19 @@ createApp({
       ]
     };
   },
+
   computed: {
     whatsapp() {
       return 'https://wa.me/' + this.profile.phone.replace(/\D/g, '');
     }
   },
+
   watch: {
+    // Chaque changement de thème est appliqué sur <html>
+    theme(val) {
+      applyTheme(val);
+    },
+    // Anime les barres de compétences à l'ouverture de la page
     page(val) {
       if (val === 'skills') {
         this.skills.forEach(s => (s.animate = false));
@@ -63,6 +90,7 @@ createApp({
       }
     }
   },
+
   methods: {
     go(key) {
       this.page = key;
@@ -71,14 +99,19 @@ createApp({
     },
     toggleTheme() {
       this.theme = this.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', this.theme);
     },
     slide(project, dir) {
       const n = project.images.length;
       project.idx = (project.idx + dir + n) % n;
     }
   },
+
   mounted() {
-    document.body.setAttribute('data-theme', this.theme);
+    applyTheme(this.theme);
+
+    // Ferme le menu mobile avec la touche Échap
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') this.menuOpen = false;
+    });
   }
 }).mount('#app');
