@@ -51,7 +51,7 @@
       <!-- ACCUEIL -->
       <section class="hero" v-if="page === 'home'" key="home">
         <div class="hero-text">
-          <span class="badge"><i class="fa-solid fa-circle"></i> Disponible pour de nouveaux projets</span>
+          <span class="badge"><i class="fa-solid fa-circle"></i> {{ profile.name }}</span>
           <h1>Bonjour, je suis <span class="grad">{{ profile.shortName }}</span></h1>
           <p class="role">{{ profile.title }}</p>
           <p class="lead">{{ profile.about }}</p>
