@@ -78,16 +78,12 @@ createApp({
         { name: 'WordPress', icon: 'fa-brands fa-wordpress', value: 85, animate: false },
         { name: 'WooCommerce', icon: 'fa-solid fa-cart-shopping', value: 80, animate: false },
         { name: 'PrestaShop', icon: 'fa-solid fa-store', value: 70, animate: false },
-        { name: 'Drupal', icon: 'fa-brands fa-drupal', value: 65, animate: false },
-        { name: 'Joomla', icon: 'fa-brands fa-joomla', value: 65, animate: false },
-        { name: 'Strapi', icon: 'fa-solid fa-layer-group', value: 70, animate: false },
     
         // Bases de données
         { name: 'MySQL', icon: 'fa-solid fa-database', value: 90, animate: false },
         { name: 'PostgreSQL', icon: 'fa-solid fa-database', value: 80, animate: false },
         { name: 'SQLite', icon: 'fa-solid fa-database', value: 85, animate: false },
         { name: 'MongoDB', icon: 'fa-solid fa-leaf', value: 65, animate: false },
-        { name: 'Redis', icon: 'fa-solid fa-database', value: 60, animate: false },
     
         // Outils et DevOps
         { name: 'Git / GitHub', icon: 'fa-brands fa-github', value: 90, animate: false },
@@ -95,7 +91,6 @@ createApp({
         { name: 'Linux / Ubuntu Server', icon: 'fa-brands fa-linux', value: 80, animate: false },
         { name: 'Nginx', icon: 'fa-solid fa-server', value: 70, animate: false },
         { name: 'REST API', icon: 'fa-solid fa-network-wired', value: 90, animate: false },
-        { name: 'Postman', icon: 'fa-solid fa-paper-plane', value: 80, animate: false },
         { name: 'VS Code', icon: 'fa-solid fa-code', value: 90, animate: false },
     
         // Design et conception
