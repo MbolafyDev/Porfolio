@@ -145,37 +145,76 @@ createApp({
       ],
 
       /* ===== EXPÉRIENCES (modifiez les textes ci-dessous) ===== */
-      experiences: [
+      
+    experiences: [
         {
           id: 'e1',
-          title: "Agent de production – AMCHO Ambohibao",
+          title: "Agent de production – AMCHO",
           period: "2023",
           place: "Ambohibao, Antananarivo",
-          description: "Agent de production...",
-          details: "Poste en production qui m'a appris la discipline, le respect des délais et le travail en équipe.",
+          description: "Participation aux activités de production industrielle.",
+          details: "Expérience professionnelle qui m'a permis de développer la discipline, la rigueur, le respect des délais et l'esprit d'équipe.",
           tasks: [
-            "Participation à la chaîne de production",
+            "Participation aux opérations de production",
             "Contrôle de la qualité des produits",
-            "Respect des consignes et des délais"
+            "Respect des consignes de travail et des délais",
+            "Collaboration avec les membres de l'équipe"
           ],
-          tags: ["Discipline", "Esprit d'équipe", "Ponctualité"]
+          tags: ["Production", "Discipline", "Qualité", "Esprit d'équipe"]
         },
         {
           id: 'e2',
-          title: "Développeur web Fullstack Django – Harena Consulting",
+          title: "Développeur Web Full Stack Django – Harena Consulting",
           period: "Mars 2025 - Mars 2026",
           place: "Zara Space, Madagascar",
-          description: "Développeur web full stack...",
-          details: "Conception et développement d'applications web complètes, du design de l'interface jusqu'à la base de données, avec Django.",
+          description: "Conception et développement d'applications web Full Stack.",
+          details: "Participation à la conception et au développement de solutions web complètes, depuis la création des interfaces utilisateur jusqu'à la gestion du backend et des bases de données.",
           tasks: [
-            "Développement d'applications web avec Django",
-            "Création d'interfaces responsives",
-            "Gestion des bases de données",
-            "Versionnage du code avec Git / GitHub"
+            "Développement d'applications web avec Python et Django",
+            "Conception et intégration d'interfaces utilisateur responsives",
+            "Développement et intégration de fonctionnalités backend",
+            "Gestion et optimisation des bases de données",
+            "Utilisation de Git et GitHub pour le versionnage du code",
+            "Participation à la maintenance et à l'amélioration des applications"
           ],
-          tags: ["Django", "Python", "Vue.js", "Git"]
+          tags: ["Python", "Django", "Vue.js", "JavaScript", "MySQL", "Git"]
+        },
+        {
+          id: 'e3',
+          title: "Électronicien – BATIMAX",
+          period: "Septembre 2026 - Aujourd'hui",
+          place: "Madagascar",
+          description: "Maintenance, contrôle et dépannage des équipements électroniques et des matériels bancaires auprès de différents établissements financiers à Madagascar.",
+          details: "Intervention technique auprès de plusieurs établissements bancaires, notamment Bank of Africa (BOA), AccessBank et d'autres banques à Madagascar. Activités axées sur la maintenance, le contrôle, le diagnostic et le dépannage de différents types de coffres-forts bancaires et de compteuses de billets, ainsi que sur l'entretien des équipements électroniques et électromécaniques.",
+          tasks: [
+            "Intervention et maintenance sur différents types de coffres-forts bancaires",
+            "Participation aux opérations autorisées de déblocage et de contrôle des coffres-forts",
+            "Vérification du bon fonctionnement des systèmes électroniques et mécaniques des coffres-forts",
+            "Diagnostic des pannes et identification des anomalies techniques",
+            "Maintenance préventive et corrective des équipements bancaires",
+            "Intervention sur différents modèles de compteuses de billets de banque",
+            "Contrôle, diagnostic et dépannage des compteuses de billets",
+            "Vérification du fonctionnement des mécanismes de comptage et de détection des billets",
+            "Entretien et réparation des équipements électroniques et électromécaniques",
+            "Utilisation d'appareils de mesure et d'outils de diagnostic électronique",
+            "Réalisation des interventions techniques auprès des établissements bancaires",
+            "Respect des procédures de sécurité, de confidentialité et des consignes techniques"
+          ],
+          tags: [
+            "Électronique",
+            "Électromécanique",
+            "Coffres-forts bancaires",
+            "Compteuses de billets",
+            "Maintenance",
+            "Diagnostic électronique",
+            "Dépannage",
+            "Équipements bancaires",
+            "Sécurité bancaire",
+            "BOA",
+            "AccessBank"
+          ]
         }
-      ],
+    ],
 
       projects: [
         { id: 1, idx: 0, title: "TLMT Services", description: "Application web Django...", images: ["img/tlmt1.JPG", "img/tlmt2.JPG"], github: "https://github.com/MbolafyDev/tlmt", demo: "https://tlmt.pythonanywhere.com/" },
