@@ -121,8 +121,8 @@ createApp({
         },
         {
           id: 'e2',
-          title: "Développeur web Fullstack Django – Zara Space",
-          period: "2025 – Aujourd’hui",
+          title: "Développeur web Fullstack Django – Harena Consulting",
+          period: "Mars 2025 - Mars 2026",
           place: "Zara Space, Madagascar",
           description: "Développeur web full stack...",
           details: "Conception et développement d'applications web complètes, du design de l'interface jusqu'à la base de données, avec Django.",
