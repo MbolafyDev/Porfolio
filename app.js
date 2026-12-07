@@ -48,14 +48,60 @@ createApp({
         { key: 'contact', label: 'Contact', icon: 'fa-solid fa-envelope' }
       ],
 
-      skills: [
-        { name: 'HTML / CSS / Bootstrap', icon: 'fa-brands fa-html5', value: 90, animate: false },
-        { name: 'Vue.js', icon: 'fa-brands fa-vuejs', value: 85, animate: false },
-        { name: 'Python / Django', icon: 'fa-brands fa-python', value: 80, animate: false },
-        { name: 'PHP / Laravel', icon: 'fa-brands fa-laravel', value: 75, animate: false },
-        { name: 'Git / GitHub', icon: 'fa-brands fa-github', value: 75, animate: false },
-        { name: 'UI / UX', icon: 'fa-solid fa-pen-nib', value: 70, animate: false }
-      ],
+      
+skills: [
+    // Langages de programmation
+    { name: 'Python', icon: 'fa-brands fa-python', value: 90, animate: false },
+    { name: 'PHP', icon: 'fa-brands fa-php', value: 85, animate: false },
+    { name: 'JavaScript', icon: 'fa-brands fa-js', value: 85, animate: false },
+    { name: 'TypeScript', icon: 'fa-solid fa-code', value: 75, animate: false },
+    { name: 'HTML5 / CSS3', icon: 'fa-brands fa-html5', value: 95, animate: false },
+    { name: 'SQL', icon: 'fa-solid fa-database', value: 80, animate: false },
+
+    // Frameworks Backend
+    { name: 'Django', icon: 'fa-solid fa-server', value: 90, animate: false },
+    { name: 'Django REST Framework', icon: 'fa-solid fa-code', value: 85, animate: false },
+    { name: 'Laravel', icon: 'fa-brands fa-laravel', value: 80, animate: false },
+    { name: 'Node.js / Express.js', icon: 'fa-brands fa-node-js', value: 75, animate: false },
+
+    // Frameworks Frontend
+    { name: 'Vue.js', icon: 'fa-brands fa-vuejs', value: 90, animate: false },
+    { name: 'Nuxt.js', icon: 'fa-solid fa-layer-group', value: 85, animate: false },
+    { name: 'Next.js', icon: 'fa-solid fa-code', value: 80, animate: false },
+    { name: 'React.js', icon: 'fa-brands fa-react', value: 75, animate: false },
+    { name: 'Bootstrap', icon: 'fa-brands fa-bootstrap', value: 95, animate: false },
+    { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', value: 80, animate: false },
+    { name: 'jQuery', icon: 'fa-solid fa-code', value: 80, animate: false },
+    { name: 'Sass / SCSS', icon: 'fa-brands fa-sass', value: 70, animate: false },
+
+    // CMS et plateformes
+    { name: 'WordPress', icon: 'fa-brands fa-wordpress', value: 85, animate: false },
+    { name: 'WooCommerce', icon: 'fa-solid fa-cart-shopping', value: 80, animate: false },
+    { name: 'PrestaShop', icon: 'fa-solid fa-store', value: 70, animate: false },
+    { name: 'Drupal', icon: 'fa-brands fa-drupal', value: 65, animate: false },
+    { name: 'Joomla', icon: 'fa-brands fa-joomla', value: 65, animate: false },
+    { name: 'Strapi', icon: 'fa-solid fa-layer-group', value: 70, animate: false },
+
+    // Bases de données
+    { name: 'MySQL', icon: 'fa-solid fa-database', value: 90, animate: false },
+    { name: 'PostgreSQL', icon: 'fa-solid fa-database', value: 80, animate: false },
+    { name: 'SQLite', icon: 'fa-solid fa-database', value: 85, animate: false },
+    { name: 'MongoDB', icon: 'fa-solid fa-leaf', value: 65, animate: false },
+    { name: 'Redis', icon: 'fa-solid fa-database', value: 60, animate: false },
+
+    // Outils et DevOps
+    { name: 'Git / GitHub', icon: 'fa-brands fa-github', value: 90, animate: false },
+    { name: 'Docker / Docker Compose', icon: 'fa-brands fa-docker', value: 75, animate: false },
+    { name: 'Linux / Ubuntu Server', icon: 'fa-brands fa-linux', value: 80, animate: false },
+    { name: 'Nginx', icon: 'fa-solid fa-server', value: 70, animate: false },
+    { name: 'REST API', icon: 'fa-solid fa-network-wired', value: 90, animate: false },
+    { name: 'Postman', icon: 'fa-solid fa-paper-plane', value: 80, animate: false },
+    { name: 'VS Code', icon: 'fa-solid fa-code', value: 90, animate: false },
+
+    // Design et conception
+    { name: 'UI / UX Design', icon: 'fa-solid fa-pen-nib', value: 75, animate: false },
+    { name: 'Responsive Design', icon: 'fa-solid fa-mobile-screen', value: 90, animate: false }
+],
 
       /* ===== PARCOURS (modifiez les textes ci-dessous) ===== */
       parcours: [
