@@ -27,17 +27,23 @@ createApp({
       theme: getSavedTheme(),
       selected: null, // élément (parcours / expérience) affiché dans la fenêtre de détails
 
-      profile: {
-        name: "ANDRIATSIKETRAKARIVONINDRIAKA Mbola Fy",
-        shortName: "Mbola Fy",
-        title: "Développeur Web Fullstack | Django & Laravel",
-        about: "Passionné par le développement web, je crée des applications performantes, dynamiques et esthétiques.",
-        email: "mbolafy.dev@gmail.com",
-        phone: "+261 34 077 2612",
-        github: "https://github.com/MbolafyDev",
-        location: "Antananarivo, Madagascar",
-        photo: "img/pdp.jpg"
-      },
+     
+profile: {
+    name: "ANDRIATSIKETRAKARIVONINDRIAKA Mbola Fy",
+    shortName: "Mbola Fy",
+
+    title: "Développeur Web Full Stack | Électronicien | Technicien de maintenance",
+
+    about: "Développeur Web Full Stack spécialisé dans la conception et le développement d'applications web avec Python, Django, PHP, Laravel et les technologies JavaScript. Je possède également une expérience professionnelle en électronique et en maintenance des équipements bancaires, notamment les coffres-forts et les compteuses de billets. Polyvalent, rigoureux et passionné par les nouvelles technologies, je mets mes compétences informatiques et techniques au service de solutions innovantes, performantes et fiables.",
+
+    email: "mbolafy.dev@gmail.com",
+    phone: "+261 36 28 015 53",
+
+    github: "https://github.com/MbolafyDev",
+    location: "Lot 504/07 Antsahabe, Ambohidratrimo",
+
+    photo: "img/pdp.jpg"
+},
 
       menus: [
         { key: 'home', label: 'Accueil', icon: 'fa-solid fa-house' },
