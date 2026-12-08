@@ -42,7 +42,7 @@ profile: {
     github: "https://github.com/MbolafyDev",
     location: "Lot 504/07 Antsahabe, Ambohidratrimo",
 
-    photo: "img/pdp.jpg"
+    photo: "img/pdp.png"
 },
 
       menus: [
