@@ -42,7 +42,7 @@ profile: {
     github: "https://github.com/MbolafyDev",
     location: "Lot 504/07 Antsahabe, Ambohidratrimo",
 
-    photo: "img/pdp.png"
+    photo: "assets/img/pdp.png"
 },
 
       menus: [
@@ -82,14 +82,12 @@ profile: {
     
         // CMS et plateformes
         { name: 'WordPress', icon: 'fa-brands fa-wordpress', value: 85, animate: false },
-        { name: 'WooCommerce', icon: 'fa-solid fa-cart-shopping', value: 80, animate: false },
         { name: 'PrestaShop', icon: 'fa-solid fa-store', value: 70, animate: false },
     
         // Bases de données
         { name: 'MySQL', icon: 'fa-solid fa-database', value: 90, animate: false },
         { name: 'PostgreSQL', icon: 'fa-solid fa-database', value: 80, animate: false },
         { name: 'SQLite', icon: 'fa-solid fa-database', value: 85, animate: false },
-        { name: 'MongoDB', icon: 'fa-solid fa-leaf', value: 65, animate: false },
     
         // Outils et DevOps
         { name: 'Git / GitHub', icon: 'fa-brands fa-github', value: 90, animate: false },
@@ -227,93 +225,33 @@ profile: {
         {
           id: 1,
           idx: 0,
-          title: "TLMT Services",
-          description: "Application web de gestion et de présentation de services développée avec Django. Elle permet de centraliser les activités, les informations et les fonctionnalités de gestion de la plateforme.",
-          images: ["img/tlmt1.JPG", "img/tlmt2.JPG"],
-          github: "https://github.com/MbolafyDev/tlmt",
-          demo: "https://tlmt.pythonanywhere.com/",
-          stack: ["Python", "Django", "Bootstrap", "MySQL"]
-        },
-        {
-          id: 2,
-          idx: 0,
-          title: "FAM Finance – Application de Gestion",
-          description: "Application de gestion financière développée avec Django, permettant de gérer et de suivre les opérations financières.",
-          images: ["img/fam1.JPG"],
-          github: "https://github.com/MbolafyDev/famfinance",
-          demo: "https://fymbola.pythonanywhere.com/",
-          stack: ["Python", "Django", "MySQL", "Bootstrap"]
-        },
-        {
-          id: 3,
-          idx: 0,
           title: "Portfolio Dynamique",
           description: "Portfolio personnel responsive présentant mon parcours professionnel, mes compétences techniques, mes expériences et mes réalisations.",
-          images: ["img/portfolio1.JPG"],
+          images: ["assets/img/p1.png", "assets/img/p2.png"],
           github: "https://github.com/MbolafyDev/Porfolio",
           demo: "https://mbolafydev.github.io/Porfolio/",
           stack: ["HTML5", "CSS3", "JavaScript", "Bootstrap"]
         },
         {
-          id: 4,
-          idx: 0,
-          title: "TLMT Boost",
-          description: "Application de gestion de services de campagnes Facebook développée avec Django. Elle permet de gérer les clients, les commandes, les encaissements, la facturation, les caisses, les charges et les indicateurs financiers.",
-          images: [],
-          github: null,
-          demo: "https://tlmtboost.pythonanywhere.com/",
-          stack: ["Python", "Django", "MySQL", "Bootstrap", "Chart.js", "WeasyPrint"]
-        },
-        {
-          id: 5,
-          idx: 0,
-          title: "TLMT Web App",
-          description: "Plateforme professionnelle de présentation et de gestion de services numériques : création de sites web, e-commerce, applications web personnalisées, blogs et refonte de sites internet.",
-          images: [],
-          github: null,
-          demo: null,
-          stack: ["Python", "Django", "JavaScript", "Bootstrap", "MySQL"]
-        },
-        {
-          id: 6,
+          id: 2,
           idx: 0,
           title: "TLMT Marketplace – Papi",
           description: "Plateforme e-commerce multi-vendeurs développée autour d'une API Django REST Framework. Elle intègre la gestion des utilisateurs, vendeurs, boutiques, produits, commandes, paiements, portefeuilles et reversements. Projet orienté marketplace et commerce électronique.",
-          images: [],
+          images: ["assets/img/tm1.png", "assets/img/tm2.png", "assets/img/tm3.png", "assets/img/tm4.png", "assets/img/tm5.png", "assets/img/tm6.png", "assets/img/tm7.png", ],
           github: null,
           demo: null,
           stack: ["Python", "Django REST Framework", "Vue.js", "Nuxt.js", "PostgreSQL", "API REST"]
         },
         {
-          id: 7,
-          idx: 0,
-          title: "TLMT Store",
-          description: "Projet e-commerce avec une architecture séparant le frontend et le backend : interface utilisateur Next.js et API backend Django REST Framework. Architecture conçue pour faciliter le déploiement et l'évolution de la plateforme.",
-          images: [],
-          github: null,
-          demo: null,
-          stack: ["Python", "Django REST Framework", "Next.js", "JavaScript", "PostgreSQL"]
-        },
-        {
-          id: 8,
+          id: 3,
           idx: 0,
           title: "BudgetFIV – Gestion Scout",
           description: "Application web de gestion administrative et financière destinée aux structures scoutes. Elle comprend la gestion des membres, des structures, des cotisations, des finances, des mouvements de caisse et des tableaux de bord.",
-          images: [],
+          images: ["assets/img/bf1.png", "assets/img/bf2.png", "assets/img/bf3.png", "assets/img/bf4.png", "assets/img/bf5.png", "assets/img/bf6.png", "assets/img/bf7.png"],
           github: "https://github.com/MbolafyDev/budgetfiv",
           demo: "https://budgetfiv.onrender.com/",
           stack: ["Python", "Django", "PostgreSQL", "Bootstrap", "JavaScript", "Cloudinary"]
         },
-        {
-          id: 9,
-          idx: 0,
-          title: "ZaraStore / ZaraSpace",
-          description: "Projets de développement web Full Stack réalisés avec Django, orientés vers la gestion de plateformes web, les fonctionnalités commerciales et les interfaces utilisateur.",
-          images: [],
-          github: null,
-          demo: null,
-          stack: ["Python", "Django", "JavaScript", "Vue.js", "MySQL", "Bootstrap"]
-        }
     ],
     };
   },
